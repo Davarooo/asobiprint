@@ -102,5 +102,7 @@ if(!PRE){
  put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(p=>`<url><loc>${URL_+p.u}</loc><lastmod>${DATE}</lastmod></url>`).join('\n')+'\n</urlset>\n');
  put('robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${URL_}sitemap.xml\n`);
  put('.nojekyll','');
+ // Verificación de Bing Webmaster Tools: no borrar o el sitio deja de estar verificado
+ put('BingSiteAuth.xml','<?xml version="1.0"?>\n<users>\n\t<user>4E57BF7400A92C902F7F6CA9CE8FFF6E</user>\n</users>\n');
 }
 fs.writeFileSync('../shots.json',JSON.stringify(shots));console.log(OUT,pages.length,'páginas',shots.length,'imágenes');
