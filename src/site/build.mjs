@@ -40,7 +40,7 @@ ${main}
 ${p.cfg?`<dialog id="dlg"><button id="x">とじる</button><div id="big"></div></dialog>
 <script type="application/json" id="cfg">${JSON.stringify({...p.cfg,root:up,v:V}).replace(/</g,'\\u003c')}</script>
 <script src="${up}assets/app.js${V}" defer></script>`:''}
-</body>
+${PRE?'':`<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15b03a6979e04900815cc1f6a20c678e"}'></script>\n`}</body>
 </html>
 `;
  put(p.u+'index.html',h);pages.push(p);
